@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulaziz Mohammed — Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDF0F6;
+    --card:#FFFFFF;
+    --ink:#13213D;
+    --muted:#5B6B85;
+    --line:#D7DEE9;
+    --cobalt:#2454FF;
+    --cobalt-soft:#E3E9FF;
+    --teal:#0F9E8E;
+    --gold:#F5B942;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--cobalt);color:#fff;}
+  h1,h2,h3{font-family:'Instrument Serif',serif;margin:0;font-weight:400;}
+  a{color:inherit;}
+  .mono{font-family:'Space Mono',monospace;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--cobalt);display:flex;align-items:center;gap:10px;margin:0 0 22px 0;
+  }
+  .eyebrow .tabnum{
+    background:var(--cobalt);color:#fff;padding:3px 8px;border-radius:5px;font-size:10.5px;
+  }
+
+  /* NAV — folder tabs */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding:22px 6vw 0;
+    background:linear-gradient(180deg, var(--paper) 60%, transparent);
+  }
+  .brand{
+    font-family:'Instrument Serif',serif;font-size:22px;color:var(--ink);
+    padding-bottom:14px;
+  }
+  .brand i{color:var(--cobalt);}
+
+  .tabs{display:flex;gap:2px;}
+  .tabs a{
+    text-decoration:none;color:var(--muted);
+    font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+    padding:11px 18px;border-radius:10px 10px 0 0;
+    background:transparent;
+    border:1px solid transparent;
+    transition:all .2s;
+    cursor:pointer;
+  }
+  .tabs a:hover{color:var(--ink);}
+  .tabs a.active{
+    background:var(--card);color:var(--cobalt);
+    border:1px solid var(--line);border-bottom-color:var(--card);
+    box-shadow:0 -4px 14px rgba(19,33,61,.05);
+  }
+  .navtoggle{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;margin-bottom:12px;}
+  .navtoggle span{display:block;width:18px;height:2px;background:var(--ink);margin:4px 0;}
+  @media(max-width:760px){
+    nav{align-items:center;padding:16px 6vw;}
+    .brand{padding-bottom:0;}
+    .tabs{
+      position:fixed;top:64px;left:6vw;right:6vw;flex-direction:column;gap:0;
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:0 10px 30px rgba(19,33,61,.12);
+    }
+    .tabs.open{max-height:400px;}
+    .tabs a{border-radius:0;padding:14px 18px;border-bottom:1px solid var(--line);}
+    .tabs a.active{border:none;border-bottom:1px solid var(--line);background:var(--cobalt-soft);}
+    .navtoggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:110px 6vw 60px;max-width:1200px;margin:0 auto;
+    gap:60px;
+  }
+  .hero-text{flex:1.3;}
+  .hero h1{font-size:clamp(48px,8vw,96px);line-height:.98;color:var(--ink);}
+  .hero h1 i{color:var(--cobalt);font-style:italic;}
+  .hero .role{font-size:clamp(15px,1.8vw,18px);color:var(--muted);margin-top:18px;max-width:520px;line-height:1.6;}
+  .hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px;}
+  .chip{
+    font-family:'Space Mono',monospace;font-size:11.5px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:20px;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono',monospace;font-size:12.5px;text-decoration:none;
+    padding:13px 24px;border-radius:30px;letter-spacing:.03em;
+    transition:transform .2s, box-shadow .2s;display:inline-block;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-solid{background:var(--cobalt);color:#fff;box-shadow:0 8px 20px rgba(36,84,255,.28);}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+
+  /* SEAL */
+  .seal-wrap{flex:1;display:flex;justify-content:center;align-items:center;min-width:220px;}
+  .seal{
+    width:230px;height:230px;border-radius:50%;
+    background:var(--card);border:1.5px dashed var(--cobalt);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    animation:stampin .7s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes stampin{from{transform:scale(.6) rotate(-14deg);opacity:0;}to{transform:scale(1) rotate(-6deg);opacity:1;}}
+  .seal-inner{
+    width:186px;height:186px;border-radius:50%;border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .seal-inner .initials{font-family:'Instrument Serif',serif;font-size:52px;color:var(--ink);}
+  .seal-inner .label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--teal);margin-top:6px;text-transform:uppercase;}
+  @media(max-width:900px){.hero{flex-direction:column-reverse;text-align:center;}.hero-cta,.hero-meta{justify-content:center;}}
+
+  section{padding:90px 6vw;max-width:1160px;margin:0 auto;}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ABOUT */
+  #about .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:36px;}
+  #about p{font-size:16.5px;line-height:1.85;color:#2b3956;}
+  #about p+p{margin-top:16px;}
+  .fact{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:13.5px;}
+  .fact:last-child{border-bottom:none;}
+  .fact span:first-child{font-family:'Space Mono',monospace;color:var(--muted);font-size:11.5px;}
+  .fact span:last-child{color:var(--ink);font-weight:600;}
+  @media(max-width:800px){#about .grid{grid-template-columns:1fr;}}
+
+  /* SKILLS */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .skill-card h4{font-family:'Space Mono',monospace;font-size:11px;color:var(--cobalt);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+  .tagcloud{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:13px;background:var(--cobalt-soft);color:var(--cobalt);padding:6px 12px;border-radius:20px;}
+
+  /* WORK — dossier cards with folded corner */
+  .worklist{display:grid;gap:22px;}
+  .case{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 34px;overflow:hidden;
+  }
+  .case::before{
+    content:"";position:absolute;top:0;right:0;
+    border-width:0 26px 26px 0;border-style:solid;
+    border-color:transparent var(--paper) transparent transparent;
+    filter:drop-shadow(-2px 2px 2px rgba(19,33,61,.06));
+  }
+  .case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+  .case-date{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);}
+  .case h3{font-size:23px;color:var(--ink);margin-top:4px;}
+  .case .org{color:var(--teal);font-size:13px;font-weight:600;margin-top:3px;}
+  .case-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--cobalt-soft);color:var(--cobalt);padding:4px 10px;border-radius:14px;height:fit-content;}
+  .case p{font-size:14.5px;color:#3d4a68;line-height:1.7;margin-top:10px;}
+  .case p b{font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px;font-weight:700;letter-spacing:.05em;}
+
+  /* EDUCATION */
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .edu-card h4{font-family:'Instrument Serif',serif;font-size:21px;color:var(--ink);font-weight:400;}
+  .edu-card .meta{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--cobalt);margin-top:6px;}
+  .edu-card p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.6;}
+  .cert-row{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px dashed var(--line);}
+  .cert-row:last-child{border-bottom:none;}
+  .cert-row span:last-child{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);}
+
+  /* CONTACT */
+  #contact{padding-bottom:110px;}
+  .contact-card{background:var(--ink);color:#EDF0F6;border-radius:28px;padding:60px 6vw;text-align:center;}
+  .contact-card h2{font-size:clamp(32px,5vw,54px);color:#fff;max-width:700px;margin:0 auto;line-height:1.15;}
+  .contact-card .sub{color:#9CAAC9;margin-top:16px;font-size:15px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;}
+  .contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+  .contact-btns a{
+    font-family:'Space Mono',monospace;font-size:13px;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+    padding:14px 26px;border-radius:30px;transition:background .2s, transform .2s;
+  }
+  .contact-btns a:hover{background:var(--cobalt);border-color:var(--cobalt);transform:translateY(-2px);}
+
+  footer{padding:30px 6vw;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);}
+  @media(max-width:640px){footer{flex-direction:column;gap:8px;text-align:center;}.case-head{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Abdulaziz<i>.</i></div>
+  <button class="navtoggle" id="navtoggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="tabs" id="tabs">
+    <a data-nav="home">Home</a>
+    <a data-nav="about">About</a>
+    <a data-nav="skills">Skills</a>
+    <a data-nav="work">Experience</a>
+    <a data-nav="education">Education</a>
+    <a data-nav="contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-text">
+    <p class="eyebrow"><span class="tabnum">FILE 01</span> Personal Profile</p>
+    <h1>Abdulaziz<br><i>Mohammed</i></h1>
+    <p class="role">Computer Science graduate working across data systems, quality assurance, e-learning platforms, and digital marketing — based in Addis Ababa, Ethiopia.</p>
+    <div class="hero-meta">
+      <span class="chip">📍 Addis Ababa, ET</span>
+      <span class="chip">🗣 Amharic / English</span>
+      <span class="chip">🎓 B.Sc. Computer Science</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="mailto:abaziz4167@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="#work" data-nav="work">See experience</a>
+    </div>
+  </div>
+  <div class="seal-wrap">
+    <div class="seal">
+      <div class="seal-inner">
+        <span class="initials">AM</span>
+        <span class="label">Verified · Quality First</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="about" class="reveal">
+    <p class="eyebrow"><span class="tabnum">FILE 02</span> About</p>
+    <div class="grid">
+      <div class="card">
+        <p>My career started where practical technology and data processing meet operations — as a Data Encoder managing secure student records with zero error rates, a Production Quality Inspector auditing defect metrics under strict standards, and an E-Learning Content Developer architecting learning modules and databases.</p>
+        <p>I don't just see a completed file or a database row — I see the system architecture that houses it, the validation checks that ensure its integrity, and the workflows that make technical solutions reliable for end-users.</p>
+        <p>Looking to work with technology firms, educational institutions, NGOs, and corporate organizations that need someone who can own a technical workflow from implementation through to secure, high-performance results.</p>
+      </div>
+      <div class="card">
+        <div class="fact"><span>ROLE FOCUS</span><span>IT · Data · Marketing</span></div>
+        <div class="fact"><span>BASE</span><span>Addis Ababa</span></div>
+        <div class="fact"><span>EDUCATION</span><span>B.Sc. CS, 2024</span></div>
+        <div class="fact"><span>CORE TRAIT</span><span>Zero-error mindset</span></div>
+        <div class="fact"><span>LANGUAGES</span><span>AM / EN</span></div>
+        <div class="fact"><span>STATUS</span><span style="color:var(--teal)">Available</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <p class="eyebrow"><span class="tabnum">FILE 03</span> Core Competencies</p>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h4>IT Systems & Database</h4>
+        <div class="tagcloud">
+          <span class="tag">Database Management</span>
+          <span class="tag">iHRIS / HRMS</span>
+          <span class="tag">Data Encoding & Audit</span>
+          <span class="tag">MS Office</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Hardware, Network & Dev</h4>
+        <div class="tagcloud">
+          <span class="tag">Hardware & Network Repair</span>
+          <span class="tag">Web Dev (HTML/CSS)</span>
+          <span class="tag">IT Support</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Digital Ops & QC</h4>
+        <div class="tagcloud">
+          <span class="tag">SEO & Digital Marketing</span>
+          <span class="tag">Quality Control</span>
+          <span class="tag">Software Testing</span>
+          <span class="tag">Data Privacy</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Professional</h4>
+        <div class="tagcloud">
+          <span class="tag">Technical Adaptability</span>
+          <span class="tag">Deadline Execution</span>
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <p class="eyebrow"><span class="tabnum">FILE 04</span> Experience</p>
+    <div class="worklist">
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">AUG 2023 – APR 2026</div>
+            <h3>Production Quality Inspector</h3>
+            <div class="org">GM Furniture S.C. — Addis Ababa</div>
+          </div>
+          <span class="case-tag">Manufacturing</span>
+        </div>
+        <p><b>Challenge</b>Continuous quality monitoring and strict defect tracking to prevent production drift across high-volume lines.</p>
+        <p><b>What I did</b>Inspected units, logged defect metrics against strict standards, and collaborated with teams to streamline output.</p>
+        <p><b>Impact</b>Maintained rigorous quality benchmarks with precise documentation and reduced error rates.</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">AUG 2024 – PRESENT</div>
+            <h3>E-Learning Content Developer</h3>
+            <div class="org">Guru Club Univ. / Amazon Kindle Publishing — Remote</div>
+          </div>
+          <span class="case-tag">EdTech</span>
+        </div>
+        <p><b>Challenge</b>Digital education platforms need structured, scalable data architecture and rigorous validation.</p>
+        <p><b>What I did</b>Architected structured learning modules and course databases; performed quality reviews on educational data sets.</p>
+        <p><b>Impact</b>Delivered clean, optimized educational architectures for reliable remote learning.</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">JUN 2026 – AUG 2026</div>
+            <h3>Digital Marketer & Content Specialist Intern</h3>
+            <div class="org">Blih Marketing & Comm. — Addis Ababa</div>
+          </div>
+          <span class="case-tag">Marketing</span>
+        </div>
+        <p><b>Challenge</b>Multi-channel digital landscapes need synchronized scheduling and precise SEO for organic reach.</p>
+        <p><b>What I did</b>Executed multi-channel strategies, scheduled campaigns, monitored analytics, and implemented targeted SEO.</p>
+        <p><b>Impact</b>Improved online visibility and engagement through data-driven optimization.</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">JUL 2023 – AUG 2023</div>
+            <h3>Intelligent Transport System Intern</h3>
+            <div class="org">Public Service Transport — Addis Ababa</div>
+          </div>
+          <span class="case-tag">Data/Telemetry</span>
+        </div>
+        <p><b>Challenge</b>Live telemetry feeds and sensor arrays require constant validation for transit scheduling.</p>
+        <p><b>What I did</b>Validated real-time GPS/traffic sensor data; supported analytical processing for scheduling optimization.</p>
+        <p><b>Impact</b>Ensured high data integrity for live feeds, aiding urban mobility planning.</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">AUG 2021 – JUN 2022</div>
+            <h3>Sales and Marketing Officer</h3>
+            <div class="org">ET Retreading PLC — Addis Ababa</div>
+          </div>
+          <span class="case-tag">Marketing</span>
+        </div>
+        <p><b>Challenge</b>Robust, localized campaigns and outreach needed to drive revenue and client acquisition.</p>
+        <p><b>What I did</b>Developed strategic sales plans and managed multi-channel marketing campaigns.</p>
+        <p><b>Impact</b>Expanded client acquisition and strengthened local brand recognition.</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div>
+            <div class="case-date">MAR 2021 – APR 2021</div>
+            <h3>Data Encoder & Administrative Assistant</h3>
+            <div class="org">Select College — Addis Ababa</div>
+          </div>
+          <span class="case-tag">Administrative</span>
+        </div>
+        <p><b>Challenge</b>High-volume records requiring absolute accuracy and strict confidentiality.</p>
+        <p><b>What I did</b>Entered, verified, and audited student/administrative records with zero error rates.</p>
+        <p><b>Impact</b>Delivered flawless record management with zero data loss.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <p class="eyebrow"><span class="tabnum">FILE 05</span> Education & Certifications</p>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h4>B.Sc. Computer Science</h4>
+        <div class="meta">Select College — 2024</div>
+        <p>Thesis: HR Management System</p>
+      </div>
+      <div class="edu-card">
+        <h4>Digital Skill Training</h4>
+        <div class="meta">Qiyas Project — 2026</div>
+        <p>AI Integrated Digital Marketing</p>
+      </div>
+      <div class="edu-card">
+        <h4>ICT / Network Servicing</h4>
+        <div class="meta">Select Business Tech — 2019/2023</div>
+        <p>Level IV Qualification Certificate</p>
+      </div>
+      <div class="edu-card">
+        <h4>Certifications</h4>
+        <div style="margin-top:12px;">
+          <div class="cert-row"><span>Networking Basics</span><span>Cisco, 2026</span></div>
+          <div class="cert-row"><span>AI Fundamentals</span><span>Udacity, 2026</span></div>
+          <div class="cert-row"><span>Data Science Fundamentals</span><span>Udacity, 2024</span></div>
+          <div class="cert-row"><span>Waste Management</span><span>hub4africa, 2024</span></div>
+          <div class="cert-row"><span>TVET Level IV</span><span>Fed. TVET, 2023</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <p class="eyebrow"><span class="tabnum">FILE 06</span> Contact</p>
+    <div class="contact-card">
+      <h2>Let's build digital systems and data you can trust.</h2>
+      <p class="sub">Open to software support, database administration, data encoding/auditing, digital marketing, and IT operations roles.</p>
+      <div class="contact-btns">
+        <a href="mailto:abaziz4167@gmail.com">abaziz4167@gmail.com</a>
+        <a href="tel:+251967620761">+251 967 620 761</a>
+        <a href="https://www.linkedin.com/in/abdulaziz-mohammed4167" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Abdulaziz Mohammed</span>
+  <span>Addis Ababa, Ethiopia</span>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.1});
+  items.forEach(i=>io.observe(i));
+
+  const navToggle = document.getElementById('navtoggle');
+  const tabs = document.getElementById('tabs');
+  navToggle.addEventListener('click', ()=> tabs.classList.toggle('open'));
+
+  const tabLinks = document.querySelectorAll('.tabs a, [data-nav]');
+  tabLinks.forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = a.dataset.nav;
+      document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+      tabs.classList.remove('open');
+    });
+  });
+
+  const setActive = (id)=>{
+    document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('active', a.dataset.nav===id));
+  };
+  const sections = ['home','about','skills','work','education','contact']
+    .map(id=>document.getElementById(id)).filter(Boolean);
+  const sectionIO = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{ if(entry.isIntersecting){ setActive(entry.target.id); } });
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+  sections.forEach(s=>sectionIO.observe(s));
+  setActive('home');
+</script>
+
+</body>
+</html>
